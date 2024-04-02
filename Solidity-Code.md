@@ -7,7 +7,7 @@ Smart contracts are digital contracts stored on a blockchain that are automatica
 
 ## Contracts implementation
 This is a basic staking app, for staking tokens and earning rewards. In order to do that, we will need to implement an ERC-20-similar contract. An ```ERC20``` token contract keeps track of [fungible tokens](https://docs.openzeppelin.com/contracts/3.x/tokens#different-kinds-of-tokens): any one token is exactly equal to any other token; no tokens have special rights or behavior associated with them. In order to implement an ERC-20 contract, we will use OpenZeppelin, a library for secure smart contract development
-In our case, we will use a basic ```ERC20``` contract. We will name this contract ```Token.sol```. It inherits the ```AccessControl``` contract, which gives the modifying rights only for the admin's address. Also, the ```ERC20Capped``` contract inherited most of the functions and methods from ```ERC20```, so we won't have a problem whether including ERC20 or not in the main contract, ```Staking.sol```.
+In our case, we will use a basic ```ERC20``` contract. We will name this contract ```Token.sol```. It inherits the ```AccessControl``` contract, which gives the modifying rights only for the admin's address. Also, the ```ERC20Capped``` contract inherited most of the functions and methods from ```ERC20```, so we won't have a problem whether including ```ERC20``` or not in the main contract, ```Staking.sol```.
 
 ## Compiling the code
 When we compile the Solidity code, we will use the command: ```npx hardhat compile``` or ```pnpm compile```
