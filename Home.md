@@ -3,8 +3,8 @@ This wiki is dedicated is dedicated for Stake-Basic-App-Testing and will be divi
 # Project Implementation
 
 This part will be dedicated for the implementation before the testing part.
-- [Template] (Template)
-- [Solidity Code] (Solidity-Code)
+- [Template](Template)
+- [Solidity Code](Solidity-Code)
 
 # Project Testing
 
