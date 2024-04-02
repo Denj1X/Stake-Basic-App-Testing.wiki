@@ -96,7 +96,7 @@ it("The stake amount should not be 0 before computing the reward", async () => {
   });
 ```
 
-##Integration Testing
+## Integration Testing
 For Integration part, there have been implemented a few tests, which use multiple functions from the deployed smart contracts, to check if it works.
 ### `Staking.sol`
 ```
