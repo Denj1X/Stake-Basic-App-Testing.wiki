@@ -6,6 +6,7 @@ In the testing file, we will need these lines in order to test properly:
 ```
 const { expect } = require("chai");
 const { BigNumber } = require("ethers");
-const { ethers } = require("hardhat");```
+const { ethers } = require("hardhat");
+```
 
 ## Unit testing
