@@ -95,3 +95,96 @@ it("The stake amount should not be 0 before computing the reward", async () => {
     ).to.be.revertedWith("User must stake before computing the reward!");
   });
 ```
+
+##Integration Testing
+For Integration part, there have been implemented a few tests, which use multiple functions from the deployed smart contracts, to check if it works.
+### `Staking.sol`
+```
+it("Reinvest test", async () => {
+    const transferTX = await staking.transfer(
+      user1.address,
+      BigNumber.from("100000")
+    );
+    await transferTX.wait();
+
+    // add reward
+    const addRewardTx = await staking.addReward(BigNumber.from("10000"));
+    await addRewardTx.wait();
+
+    const stakeTx = await staking.connect(user1).stake(BigNumber.from("10000"));
+    await stakeTx.wait();
+
+    let initialUserData = await staking.users(user1.address);
+
+    expect(initialUserData.rewardAmount).to.eq(BigNumber.from("0"));
+    expect(initialUserData.stakedAmount).to.eq(BigNumber.from("10000"));
+
+    // add 10 seconds to have time to gather reward
+    await ethers.provider.send("evm_increaseTime", [10]);
+    // force mine the next block
+    await ethers.provider.send("evm_mine", []);
+
+    const reinvestTx = await staking.connect(user1).reinvestReward();
+    await reinvestTx.wait();
+
+    let finalUserData = await staking.users(user1.address);
+
+    expect(await staking.totalStakedAmount()).to.be.gt(BigNumber.from("10000"));
+    expect(finalUserData.stakedAmount).to.be.gt(BigNumber.from("10000"));
+    expect(finalUserData.rewardAmount).to.eq(BigNumber.from("0"));
+  });
+```
+```
+it("After you unstake and withdraw reward try to stake", async () => {
+    const transferTX = await staking.transfer(
+      user1.address,
+      BigNumber.from("100000")
+    );
+    await transferTX.wait();
+
+    // add reward
+    const addRewardTx = await staking.addReward(BigNumber.from("10000"));
+    await addRewardTx.wait();
+
+    const stakeTx = await staking.connect(user1).stake(BigNumber.from("10000"));
+    await stakeTx.wait();
+
+    const unstakeTx = await staking
+      .connect(user1)
+      .unstake(BigNumber.from("5000"));
+    await unstakeTx.wait();
+
+    const withdrawTx = await staking.connect(user1).withdrawReward();
+    await withdrawTx.wait();
+
+    // get balance after unstake half of staked amount and withdraw reward
+    let initialBalance = await staking.balanceOf(user1.address);
+
+    const secondStakeTx = await staking
+      .connect(user1)
+      .stake(BigNumber.from("5000"));
+    await secondStakeTx.wait();
+
+    let ownerData = await staking.users(user1.address);
+
+    // get the balance after staking another 5000 coints
+    let finalBalance = await staking.balanceOf(user1.address);
+
+    expect(await staking.totalStakedAmount()).to.eq(BigNumber.from("10000"));
+    expect(ownerData.stakedAmount).to.eq(BigNumber.from("10000"));
+    expect(ownerData.rewardAmount).to.not.eq(BigNumber.from("0"));
+    expect(initialBalance).to.eq(finalBalance.add(BigNumber.from("5000")));
+  });
+```
+
+### `Token.sol`
+```
+it("Should burn tokens correctly", async function () {
+		await token.mint(addr1.address, 1000);
+		const initialSupply = await token.totalSupply();
+		await token.burn(addr1.address, 500);
+		expect(await token.balanceOf(addr1.address)).to.equal(500);
+		expect(await token.totalSupply()).to.equal(initialSupply.sub(500));
+	  });
+```
+_Timestamp 02-Apr-2024_
