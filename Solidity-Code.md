@@ -21,7 +21,37 @@ Example of Solidity constructor for an ```ERC20``` contract, using the other con
 Most of the implementation explanation regarding the main contract, ```Staking.sol``` is on [README] (https://github.com/Denj1X/Stake-Basic-App-Testing?tab=readme-ov-file#readme).
 Example of Solidity function from ```Staking.sol``` contract, the ```stake``` function:
 ```
+function stake(uint256 _amount) public {
+        require(_amount > 0, "Amount to be staked must be a pozitive number!");
 
+        require(
+            _amount <= balanceOf(msg.sender),
+            "You don't have enough balance to stake!"
+        );
+
+        // if the user already has a staked amount compute his reward for the
+        // old stake amount
+        if (users[msg.sender].stakedAmount != 0) {
+            users[msg.sender].rewardAmount += computeReward(msg.sender);
+        }
+
+        // add the user stake to the pool and update the last reward update
+        totalStakedAmount += _amount;
+        users[msg.sender].stakedAmount += _amount;
+        users[msg.sender].lastRewardUpdate = block.timestamp;
+
+        // remove the amount from the user's balance
+        _burn(msg.sender, _amount);
+
+        emit UpdatedTotalStakedAmount(totalStakedAmount);
+
+        emit UpdatedUserInfo(
+            users[msg.sender].stakedAmount,
+            users[msg.sender].rewardAmount,
+            users[msg.sender].lastRewardUpdate
+        );
+    }
+```
 
 ## Compiling the code
 When we compile the Solidity code, we will use the command: ```npx hardhat compile``` or ```pnpm compile```
