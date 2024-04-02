@@ -43,7 +43,11 @@ it("You can't create a stake with 0 coins", async () => {
 And this is how a valid deployment should look like, in the terminal:
 ![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/2b5a26a9-60ea-4972-afe9-473e66d0d85c)
 ![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/0401c113-f19b-4d45-9c75-f720df32672d)
+
+As you can see above, the variables and functions which are green, after the local deployment, can be used for testing. Also, the contract address is saved in HEX.
 ![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/fae7e6e9-b892-473c-848c-2e3fed925862)
+
+The `to` variable which is `null` from above can be kept in this way, as long as we don't work with a live network.
 
 ## Unit testing
 For `Staking.sol`, the Unit Tests will be for functions: `stake`, `unstake`, `addReward`, `withdrawReward`, `reinvestReward` and `computeReward`. The Unit Tests are used for testing the functionalities, separately. We have examples of Unit Tests down below:
