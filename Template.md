@@ -7,3 +7,4 @@ In case we don't want to use this template, without CI/CD, we can still use the 
 - create Hardhat project: ```npx hardhat init``` and choose "Create a Typescript project" or "Create a Javascript project", based on our choice
 - the Hardhat project, with its own environment, will be created
 
+_Timestamp 02-Apr-2024_
