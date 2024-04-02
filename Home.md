@@ -10,7 +10,7 @@ This part will be dedicated for the implementation before the testing part.
 
 The project testing will be divided in 3 parts. Each part will have a separate page.
 - [First Part](First-Part)
-- [2/3 Testing](2/3-Testing)
-- [3/3 Testing](3/3-Testing)
+- [Second Part](Second-Part)
+- [Last Part](Last-Part)
 
 
