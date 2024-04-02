@@ -71,3 +71,27 @@ it("The stake amount should not be 0 before withdrawing the reward", async () =>
     );
   });
 ```
+### reinvestReward
+```
+it("You can't reinvest if stake amount is 0", async () => {
+    await expect(staking.connect(user1).reinvestReward()).to.be.revertedWith(
+      "You must stake before reinvesting the reward!"
+    );
+  });
+```
+### addReward
+```
+it("The reward amount to be added should be positive", async () => {
+    await expect(staking.addReward(BigNumber.from("0"))).to.be.revertedWith(
+      "Amount to be added must be a pozitive number!"
+    );
+  });
+```
+### computeReward
+```
+it("The stake amount should not be 0 before computing the reward", async () => {
+    await expect(
+      staking.computeReward(stakingOwner.address)
+    ).to.be.revertedWith("User must stake before computing the reward!");
+  });
+```
