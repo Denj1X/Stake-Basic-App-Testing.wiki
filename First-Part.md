@@ -8,6 +8,26 @@ const { expect } = require("chai");
 const { BigNumber } = require("ethers");
 const { ethers } = require("hardhat");
 ```
-When testing each smart contract, we will use `describe` 
+When testing each smart contract, we will use `describe` function. This will help us to know which smart contract we are testing. Inside, we will declare necessary variables for each smart contract, because those smart contracts will be deployed on the local Hardhat network. After variables declaration, we will use a hook function from Mocha, `beforeEach` which will help us in deploying the smart contract before each test.
+
+Example in testing `Staking.sol`:
+```
+beforeEach(async () => {
+    const [owner, addr1, addr2] = await ethers.getSigners();
+    const Staking = await ethers.getContractFactory("Staking");
+    staking = await Staking.deploy(
+      name,
+      symbol,
+      initialSupply,
+      cap,
+      rewardRate
+    );
+    await staking.deployed();
+    stakingOwner = owner;
+    user1 = addr1;
+    user2 = addr2;
+  });
+```
+
 
 ## Unit testing
