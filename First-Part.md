@@ -28,6 +28,21 @@ beforeEach(async () => {
     user2 = addr2;
   });
 ```
-The `it` function will be used for each test, very important to be `async`. To verify if the smart contract was deployed properly, we can use `console.log(staking.deployed());` in the 'it' function.
+The `it` function will be used for each test, very important to be `async`. To verify if the smart contract was deployed properly, we can use `console.log(staking.deployed());` in the `it` function.
+
+Example of `it` function with deployment check:
+```
+it("You can't create a stake with 0 coins", async () => {
+	console.log(staking.deployed());
+    await expect(staking.stake(BigNumber.from("0"))).to.be.revertedWith(
+      "Amount to be staked must be a pozitive number!"
+    );
+  });
+```
+
+And this is how a valid deployment should look like, in the terminal:
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/2b5a26a9-60ea-4972-afe9-473e66d0d85c)
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/0401c113-f19b-4d45-9c75-f720df32672d)
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/fae7e6e9-b892-473c-848c-2e3fed925862)
 
 ## Unit testing
