@@ -6,7 +6,7 @@ A Blockchain project can be implemented in other programming language, like: C++
 Smart contracts are digital contracts stored on a blockchain that are automatically executed when predetermined terms and conditions are met. Smart contracts work by following simple “if/when…then…” statements that are written into code on a blockchain. A network of computers executes the actions when predetermined conditions are met and verified. When we work with smart contracts in Hardhat, the Hardhat environment will give us smart contracts written in Solidity.
 
 ## Contracts implementation
-
+This is a basic staking app, for staking tokens and earning rewards. In order to do that, we will need to implement an ERC-20-similar contract. An ERC20 token contract keeps track of [fungible tokens](https://docs.openzeppelin.com/contracts/3.x/tokens#different-kinds-of-tokens): any one token is exactly equal to any other token; no tokens have special rights or behavior associated with them.
 
 ## Compiling the code
 When we compile the Solidity code, we will use the command: ```npx hardhat compile``` or ```pnpm compile```
