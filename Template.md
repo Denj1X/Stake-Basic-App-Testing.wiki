@@ -1,1 +1,1 @@
-Template
+Last year, when I started this project, I used this template: https://github.com/PaulRBerg/hardhat-template, because it was recommended by some developers. Now, there were some modifications for the template. Still, the old version still works properly, except the CI/CD, which isn't necessary for our project.
