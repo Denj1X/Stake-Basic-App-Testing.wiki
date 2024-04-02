@@ -4,7 +4,7 @@ For the first part, the tests will be entirely written in TypeScript programming
 
 In the testing file, we will need these lines in order to test properly:
 ```const { expect } = require("chai");
-const { BigNumber } = require("ethers");\n
+const { BigNumber } = require("ethers");
 const { ethers } = require("hardhat");```
 
 ## Unit testing
