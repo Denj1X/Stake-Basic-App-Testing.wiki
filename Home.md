@@ -9,7 +9,7 @@ This part will be dedicated for the implementation before the testing part.
 # Project Testing
 
 The project testing will be divided in 3 parts. Each part will have a separate page.
-- [1/3 Testing: Unit and Integration Testing](1/3-Testing:-Unit-and-Integration-Testing)
+- [1/3 Testing](1/3-Testing)
 - [2/3 Testing](2/3-Testing)
 - [3/3 Testing](3/3-Testing)
 
