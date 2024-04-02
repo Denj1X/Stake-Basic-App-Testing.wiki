@@ -187,4 +187,9 @@ it("Should burn tokens correctly", async function () {
 		expect(await token.totalSupply()).to.equal(initialSupply.sub(500));
 	  });
 ```
+
+## Conclusions
+In total, we have 23 tests (Unit + Integration), which all work properly.
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/485b03a4-8194-428c-8a8c-4ae1b1c24708)
+
 _Timestamp 02-Apr-2024_
