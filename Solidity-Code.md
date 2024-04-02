@@ -18,7 +18,9 @@ Example of Solidity constructor for an ```ERC20``` contract, using the other con
 ![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/8a6d2186-c4a2-48ce-b4fa-c9b2c16b628b)
 
 
-Most of the implementation explanation regarding the main contract, ```Staking.sol``` is on [README] (https://github.com/Denj1X/Stake-Basic-App-Testing?tab=readme-ov-file#readme)
+Most of the implementation explanation regarding the main contract, ```Staking.sol``` is on [README] (https://github.com/Denj1X/Stake-Basic-App-Testing?tab=readme-ov-file#readme).
+Example of Solidity function from ```Staking.sol``` contract, the ```stake``` function:
+```
 
 
 ## Compiling the code
