@@ -46,3 +46,25 @@ And this is how a valid deployment should look like, in the terminal:
 ![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/fae7e6e9-b892-473c-848c-2e3fed925862)
 
 ## Unit testing
+For `Staking.sol`, the Unit Tests will be for functions: `stake`, `unstake`, `addReward`, `withdrawReward`, `reinvestReward` and `computeReward`. The Unit Tests are used for testing the functionalities, separately. We have examples of Unit Tests down below:
+```
+it("You can't create a stake with 0 coins", async () => {
+    await expect(staking.stake(BigNumber.from("0"))).to.be.revertedWith(
+      "Amount to be staked must be a pozitive number!"
+    );
+  }); 
+```
+```
+it("The transaction will be reverted because the user unstake a bigger amount", async () => {
+    await expect(staking.unstake(BigNumber.from("10"))).to.be.revertedWith(
+      "You don't have enough staked amount to unstake!"
+    );
+  });
+```
+```
+it("The stake amount should not be 0 before withdrawing the reward", async () => {
+    await expect(staking.withdrawReward()).to.be.revertedWith(
+      "You must stake before withdrawing the reward!"
+    );
+  });
+```
