@@ -13,6 +13,11 @@ Smart contracts are digital contracts stored on a blockchain that are automatica
   - Also, the ```ERC20Capped``` contract inherited most of the functions and methods from ```ERC20```
   - We won't have a problem whether including ```ERC20``` or not in the main contract, ```Staking.sol```.
 
+Example of Solidity constructor for an ```ERC20``` contract, using the other contracts:
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/b24837d8-8fce-421c-bd92-6092c1ed75f2)
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/8a6d2186-c4a2-48ce-b4fa-c9b2c16b628b)
+
+
 Most of the implementation explanation regarding the main contract, ```Staking.sol``` is on [README] (https://github.com/Denj1X/Stake-Basic-App-Testing?tab=readme-ov-file#readme)
 
 
