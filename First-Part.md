@@ -8,6 +8,6 @@ const { expect } = require("chai");
 const { BigNumber } = require("ethers");
 const { ethers } = require("hardhat");
 ```
-When testing each smart contract, we will use ```describe``` 
+When testing each smart contract, we will use `describe` 
 
 ## Unit testing
