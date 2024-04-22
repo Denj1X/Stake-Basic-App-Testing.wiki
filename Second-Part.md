@@ -24,6 +24,8 @@ With the lines added in the test code, we can now see how much gas was used for 
 
 ![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/7e5c85d8-df99-4c1c-8188-0e5609a110f6)
 
+####Possible improvements
 Now the important question: can we make the gas cost lower?
+Response: in general, no. A smart contract in Solidity is in general immutable, once deployed. This means we can't improve the contract methods by any means, without other deployment. There are 
 
 _Timestamp 22-Apr-2024_
