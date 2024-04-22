@@ -26,6 +26,11 @@ With the lines added in the test code, we can now see how much gas was used for 
 
 #### Possible improvements
 Now the important question: can we make the gas cost lower?
-Response: in general, no. A smart contract in Solidity is in general immutable, once deployed. This means we can't improve the contract methods by any means, without other deployment. There are 
+Answer: in general, no. When a smart contract is deployed, it becomes a part of the blockchain’s immutable ledger, and its code and state are stored across countless nodes. The consensus mechanism ensures that once a transaction is added to the blockchain, it’s practically impossible to alter or delete it. 
+However, contracts aren’t static entities. While the code itself is static, smart contracts often interact with external data sources, APIs, and other contracts. These interactions can introduce dynamism and change into the contract’s behavior, and here’s where the notion of immutability can be challenged.
+
+#### Proxy pattern
+Developers use upgradability patterns to allow changes to certain aspects of a contract while preserving its overall structure. Proxy contracts and contract factories are used to manage contract logic upgrades. While the core contract address remains unchanged, its functionality can be enhanced or corrected over time.
+However, when it comes to performance testing, it is not recommended to use proxy patterns for making the contract upgradable. As some examples, after using a proxy pattern, the gas cost exceeded 80000 gas.
 
 _Timestamp 22-Apr-2024_
