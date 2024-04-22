@@ -31,6 +31,6 @@ However, contracts aren’t static entities. While the code itself is static, sm
 
 #### Proxy pattern
 Developers use upgradability patterns to allow changes to certain aspects of a contract while preserving its overall structure. Proxy contracts and contract factories are used to manage contract logic upgrades. While the core contract address remains unchanged, its functionality can be enhanced or corrected over time.
-However, when it comes to performance testing, it is not recommended to use proxy patterns for making the contract upgradable. As some examples, after using a proxy pattern, the gas cost exceeded 80000 gas.
+However, when it comes to performance testing, it is not recommended to use proxy patterns for making the contract upgradable. As some examples, after using a proxy pattern, the gas cost exceeded 80000 gas. In conclusion, for less gas, it is recommended to keep the smart contracts immutable.
 
 _Timestamp 22-Apr-2024_
