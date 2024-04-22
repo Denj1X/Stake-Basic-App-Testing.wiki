@@ -31,6 +31,44 @@ However, contracts aren’t static entities. While the code itself is static, sm
 
 #### Proxy pattern
 Developers use upgradability patterns to allow changes to certain aspects of a contract while preserving its overall structure. Proxy contracts and contract factories are used to manage contract logic upgrades. While the core contract address remains unchanged, its functionality can be enhanced or corrected over time.
-However, when it comes to performance testing, it is not recommended to use proxy patterns for making the contract upgradable. As some examples, after using a proxy pattern, the gas cost exceeded 80000 gas. In conclusion, for less gas, it is recommended to keep the smart contracts immutable.
+
+Down below we will have an implementation for the proxy contract for ```Token.sol```:
+```
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.19;
+
+import "openzeppelin-contracts-upgradeable/contracts/token/ERC20/ERC20Upgradeable.sol";
+import "openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol";
+import "openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import "openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol";
+import "openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol";
+
+contract MyToken is Initializable, ERC20Upgradeable, OwnableUpgradeable, ERC20PermitUpgradeable, UUPSUpgradeable {
+    /// @custom:oz-upgrades-unsafe-allow constructor
+    constructor() {
+        _disableInitializers();
+    }
+
+    function initialize(address initialOwner) initializer public {
+        __ERC20_init("MyToken", "MTK");
+        __Ownable_init(initialOwner);
+        __ERC20Permit_init("MyToken");
+        __UUPSUpgradeable_init();
+
+        _mint(msg.sender, 1000000 * 10 ** decimals());
+    }
+
+    function mint(address to, uint256 amount) public onlyOwner {
+        _mint(to, amount);
+    }
+
+    function _authorizeUpgrade(address newImplementation)
+        internal
+        onlyOwner
+        override
+    {}
+}
+```
+However, when it comes to performance testing, it is not recommended to use proxy patterns for making the contract upgradable. As some examples, after using a proxy pattern, the gas cost exceeded 80000 gas. In conclusion, for less gas, it is recommended to keep the smart contracts immutable. So, we had to go back to the initial implementation
 
 _Timestamp 22-Apr-2024_
