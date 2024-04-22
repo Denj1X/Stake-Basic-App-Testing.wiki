@@ -69,6 +69,6 @@ contract MyToken is Initializable, ERC20Upgradeable, OwnableUpgradeable, ERC20Pe
     {}
 }
 ```
-However, when it comes to performance testing, it is not recommended to use proxy patterns for making the contract upgradable. As some examples, after using a proxy pattern, the gas cost exceeded 80000 gas. In conclusion, for less gas, it is recommended to keep the smart contracts immutable. So, we had to go back to the initial implementation
+However, when it comes to performance testing, it is not recommended to use proxy patterns for making the contract upgradable. As some examples, after using a proxy pattern, the gas cost exceeded 80000 gas. In conclusion, for less gas, it is recommended to keep the smart contracts immutable. So, we had to go back to the initial implementation.
 
 _Timestamp 22-Apr-2024_
