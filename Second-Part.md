@@ -21,8 +21,9 @@ it("Should allow adding rewards", async function () {
 ```
 Very important to have `await` before `tw.wait()`, otherwise the `receipt` value would be `undefined`. We will have a `tx` variable which helps us in identifying the gas cost of the function. The "gas" concept is a bit complicated, because we should enter more in the blockchain theorem. In short terms, gas is a measure of how much it costs someone to transact on the blockchain. This cost is defined using the gas limit, which is the cost per unit of computation the user is willing to pay, and the gas price which is the cost per unit of computation they are willing to pay.
 With the lines added in the test code, we can now see how much gas was used for the function `addReward`:
+
 ![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/7e5c85d8-df99-4c1c-8188-0e5609a110f6)
 
 Now the important question: can we make the gas cost lower?
 
-_Timestamp 03-Apr-2024_
+_Timestamp 22-Apr-2024_
