@@ -16,3 +16,5 @@ Down below, we have ```Threat Score``` given by ```ThreatScan```, which helps us
 
 In this way, we can make the code more secure, to gain more trust from clients.
 
+## Code Coverage
+Lastly, but important, code coverage is a metric that can help you understand how much of your source is tested. It's a very useful metric that can help you assess the quality of your test suite. In order to get the code coverage, we need to run the commands ```pnpm coverage``` or ```npx hardhat coverage```.
