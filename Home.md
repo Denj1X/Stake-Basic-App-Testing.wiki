@@ -18,7 +18,7 @@ The project testing will be divided in 3 parts. Each part will have a separate p
 ### [Demo video](https://www.youtube.com/watch?v=oZf71Z5cZs4)
 
 # GPT Report
-It was used ```phind.com``` for generating Integration and Performance tests. The history can be checked on these links:
+It was used ```phind.com```, which uses GPT-4 engine for LLM models, for generating Integration and Performance tests. The history can be checked on these links:
 
 ```https://www.phind.com/search?cache=ndv8d7ytzidx08j028a1wupt&source=sidebar```
 
