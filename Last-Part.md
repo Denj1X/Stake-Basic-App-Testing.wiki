@@ -32,3 +32,4 @@ Then, we can access for each smart contract its own code coverage.
 ## References
 1. [SolidityScan](https://solidityscan.com/) _(accessed 21/04/2024)_
 
+_Timestamp 12-May-2024_
