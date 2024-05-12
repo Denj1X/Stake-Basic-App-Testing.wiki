@@ -56,4 +56,7 @@ function stake(uint256 _amount) public {
 ## Compiling the code
 When we compile the Solidity code, we will use the command: ```npx hardhat compile``` or ```pnpm compile```
 
-_Timestamp 02-Apr-2024_
+## References
+1. [Solidity](https://soliditylang.org/) _(accessed 15/03/2024)_
+
+_Timestamp 12-May-2024_
