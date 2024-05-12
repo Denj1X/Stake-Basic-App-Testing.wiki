@@ -17,4 +17,17 @@ Down below, we have ```Threat Score``` given by ```ThreatScan```, which helps us
 In this way, we can make the code more secure, to gain more trust from clients.
 
 ## Code Coverage
-Lastly, but important, code coverage is a metric that can help you understand how much of your source is tested. It's a very useful metric that can help you assess the quality of your test suite. In order to get the code coverage, we need to run the commands ```pnpm coverage``` or ```npx hardhat coverage```.
+Lastly, but important, code coverage is a metric that can help you understand how much of your source is tested. It's a very useful metric that can help you assess the quality of your test suite. In order to get the code coverage, we need to run the commands ```pnpm coverage``` or ```npx hardhat coverage```. After that, you need to copy the whole path to see to code coverage.
+
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/318c8718-0608-4a31-91fe-d3ad1a227337)
+
+Then, we can access for each smart contract its own code coverage.
+
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/493aee87-2be7-4384-9fb8-5923f73442e1)
+
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/b32c590c-2cde-447e-89e2-0cf68f31b219)
+
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/a277c596-0416-4ed1-83b5-47813eb0551f)
+
+
+
