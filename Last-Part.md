@@ -29,5 +29,6 @@ Then, we can access for each smart contract its own code coverage.
 
 ![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/a277c596-0416-4ed1-83b5-47813eb0551f)
 
-
+## References
+1. [SolidityScan](https://solidityscan.com/) _(accessed 21/04/2024)_
 
