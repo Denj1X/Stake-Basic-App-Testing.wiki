@@ -227,3 +227,13 @@ contract Staking is Token  {
 
 I need integration tests written in typescript which would use functions or methods from both smart contracts.
 ```
+
+The general response was around how to install Hardhat, to configure it and then some tests:
+
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/95c5ff9a-94ec-471c-940b-abdc9df31828)
+
+![image](https://github.com/Denj1X/Stake-Basic-App-Testing/assets/91908820/e07e38b5-8256-47da-8dbe-d078afbbcc7b)
+
+After the tests were written, there were errors regarding either the contract factory constructor or ```VMExceptions```. After some time, it was preferred to use Hardhat documentation for Typescript tests, in order to test and verify properly. 
+
+For Performance tests it happened in exactly the same way.
